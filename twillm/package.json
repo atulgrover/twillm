@@ -1,0 +1,28 @@
+{
+  "name": "twillm",
+  "version": "0.1.0",
+  "description": "Karpathy-style wiki/LLM runner for local case folders",
+  "bin": { "twillm": "./cli.js" },
+  "files": [
+    "cli.js",
+    "lib/",
+    "template-wiki/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./cli.js vault",
+    "build": "node ./cli.js vault -- --render '[type[text/x-markdown]]' '[encodeuricomponent[]addsuffix[.html]]' text/plain '$:/core/templates/static.tiddler.html'",
+    "template:build": "node ./lib/template-tool.js build",
+    "template:sync": "node ./lib/template-tool.js sync"
+  },
+  "dependencies": {
+    "tiddlywiki": "github:TiddlyWiki/TiddlyWiki5#bidirectional-filesystem",
+    "tw5-graph": "github:flibbles/tw5-graph",
+    "tw5-vis-network": "github:flibbles/tw5-vis-network#v10.5.5",
+    "chokidar": "^3.6.0",
+    "gray-matter": "^4.0.3",
+    "sqlite3": "^5.1.6"
+  },
+  "engines": { "node": ">=22" }
+}

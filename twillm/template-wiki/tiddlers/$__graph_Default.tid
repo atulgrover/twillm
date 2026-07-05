@@ -1,0 +1,8 @@
+caption: Concept Map
+filter: [!is[system]!tag[Topic]] [tag[Topic]] +[!tag[$:/tags/twillm-shell]]
+graph.graph: {"springLength":"150","springConstant":"0.04","gravitationalConstant":"-200"}
+graph.nodes: {"shape":"ellipse"}
+revision: 0
+tags: $:/tags/twillm-shell
+template: $:/plugins/flibbles/graph/templates/live-graph
+title: $:/graph/Default

@@ -1,0 +1,10 @@
+caption: Neighbourhood
+filter: [all[tiddlers]!is[system]!tag[$:/tags/twillm-shell]first[]]
+graph.edges: {"smooth":"yes","arrows":"to"}
+graph.nodes: {"shape":"box","color":"#d6e8ff","physics":"yes"}
+neighbors.incoming: 1
+neighbors.outgoing: 1
+revision: 0
+tags: $:/tags/twillm-shell
+template: $:/plugins/flibbles/graph/templates/live-graph
+title: $:/graph/Neighbourhood
