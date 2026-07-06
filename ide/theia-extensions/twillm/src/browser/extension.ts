@@ -2,13 +2,13 @@ import { inject, injectable } from '@theia/core/shared/inversify';
 import {
   FrontendApplicationContribution,
   FrontendApplication,
-  ApplicationShell
+  ApplicationShell,
+  OpenHandler
 } from '@theia/core/lib/browser';
 import { WorkspaceService } from '@theia/workspace/lib/browser/workspace-service';
 import { CommandContribution, CommandRegistry, ILogger } from '@theia/core/lib/common';
 import { MenuContribution, MenuModelRegistry } from '@theia/core/lib/common/menu';
 import { EditorManager } from '@theia/editor/lib/browser/editor-manager';
-import { EditorWidget } from '@theia/editor/lib/browser/editor-widget';
 import { Widget } from '@lumino/widgets';
 import URI from '@theia/core/lib/common/uri';
 import { CommonMenus } from '@theia/core/lib/browser/common-frontend-contribution';
@@ -39,7 +39,10 @@ function getCaseName(filePath: string): string {
 }
 
 @injectable()
-export class TwillmFrontendContribution implements FrontendApplicationContribution, CommandContribution, MenuContribution {
+export class TwillmFrontendContribution implements FrontendApplicationContribution, CommandContribution, MenuContribution, OpenHandler {
+
+  readonly id = 'twillm-wiki-open-handler';
+  readonly label = 'TWILLM Wiki Viewer';
 
   private activeWikiPanels: Map<string, Widget> = new Map();
 
@@ -50,20 +53,19 @@ export class TwillmFrontendContribution implements FrontendApplicationContributi
     @inject(ILogger) private readonly logger: ILogger
   ) {}
 
-  onStart(app: FrontendApplication): void {
+  canHandle(uri: URI): number {
+    return uri.path.toString().endsWith('.wiki.html') ? 500 : 0;
+  }
 
-    this.editorManager.onActiveEditorChanged(async (widget: EditorWidget | undefined) => {
-      if (!widget) return;
-      const uri = widget.getResourceUri();
-      if (!uri) return;
-      const filePath = uri.path.toString();
-      if (filePath.endsWith('.wiki.html')) {
-        const base = getBasename(filePath);
-        const docName = base.replace(/\.wiki\.html$/i, '');
-        const caseName = getCaseName(filePath);
-        await this.openWiki(docName, caseName);
-      }
-    });
+  async open(uri: URI): Promise<Widget> {
+    const filePath = uri.path.toString();
+    const base = getBasename(filePath);
+    const docName = base.replace(/\.wiki\.html$/i, '');
+    const caseName = getCaseName(filePath);
+    return this.openWiki(docName, caseName);
+  }
+
+  onStart(app: FrontendApplication): void {
   }
   
   private async getWikiPort(caseName: string): Promise<number> {
